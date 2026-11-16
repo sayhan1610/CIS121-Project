@@ -16,6 +16,8 @@ The resident dictionary is loaded from `residents.json` when the app starts.
 Kento is the only starter record with key access. Use menu option 4 to add or
 update a resident; new residents do not receive key access automatically.
 Changes are saved to the JSON file and remain available between runs.
+The `RASupportSystem` class in `main.py` runs the interactive menu and connects
+these features.
 
 ## Run
 
@@ -34,8 +36,8 @@ python person_list.py
 python check_key_access.py
 ```
 
-Run the resident dictionary tests with:
+Run the project tests with:
 
 ```bash
-python -m unittest -v test_add_dictionary
+python -m unittest -v
 ```
