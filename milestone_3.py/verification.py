@@ -12,8 +12,6 @@ def find_person(people):
                 title = title + person
     if count == 1:
         return "correct"
-    else:
-        return "incorrect"
 
 
 
@@ -24,7 +22,7 @@ people1 = {"Marco":1234567892, "Sayhan":5674839203,"Kento":7864538902}
 # two factor authentication basically with a random 4 digit number
 import random
 if find_person(people1) == "correct":
-    value = random.randint(0,9999)
+    value = random.randint(1000,10000)
     print(value)
     number = int(input("enter 4 digit number:"))
     if value == number:
