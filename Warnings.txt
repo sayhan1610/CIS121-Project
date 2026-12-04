@@ -1,2 +1,6 @@
-Marco,2
-Kento,1
+Marco|standard|Existing warning record 1 (migrated)
+Marco|standard|Existing warning record 2 (migrated)
+Kento|standard|Existing warning record 1 (migrated)
+304|noise|High noise levels
+Sayhan|extended|Too Cool
+Sayhan|noise|High noise levels

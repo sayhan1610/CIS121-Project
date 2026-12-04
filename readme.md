@@ -1,43 +1,59 @@
-project for cis121
-
 # RA Support System
 
-A simple Python project to help Resident Assistants (RAs).
+A command-line tool for resident assistants to check noise, resident records,
+warnings, and temporary key access.
+
+## Group Members
+
+- Sayhan Rahman (sayhan.rahman@mnsu.edu)
+- Marco Jakovich (marco.jakovich@my.southcentral.edu)
+- Kento Kunito
+
 
 ## Features
 
-- **Noise Detector (**`loop.py`**)**: Checks entered noise levels and duration
-- **Resident Check (**`person_list.py`**)**: Checks names against the resident dictionary
-- **Access Check (**`check_key_access.py`**)**: Checks a resident's key-access setting
-- **Resident Dictionary (**`residents.json`**)**: Stores resident names, tech IDs, and key access
-- **Planned**: Remote access key and report form for Residential Life
+- **Noise warnings:** Enter a sound level in dB and its duration. When the
+  configured threshold is triggered, enter the closest room; the warning is
+  recorded with the comment `High noise levels`.
+- **Resident records:** Look up residents and warning history, or add/update a
+  resident.
+- **Extended warnings:** Issue a warning to a known resident and save its
+  comment for later review.
+- **Temporary key access:** Verify the resident's exact name and tech ID against
+  the resident file, then record a successful temporary-key grant in
+  `AccessLog.txt`.
 
-The resident dictionary is loaded from `residents.json` when the app starts.
-Kento is the only starter record with key access. Use menu option 4 to add or
-update a resident; new residents do not receive key access automatically.
-Changes are saved to the JSON file and remain available between runs.
-The `RASupportSystem` class in `main.py` runs the interactive menu and connects
-these features.
+## Text data files
+
+- `Residents.txt` uses one pipe-delimited row per resident:
+  `name|tech_id`. A temporary key can be granted to any listed resident when
+  the entered name (including capitalization) and tech ID match.
+- `Warnings.txt` uses one row per warning:
+  `recipient|warning_type|comment`. Existing warning totals were migrated into
+  individual records, so they remain visible in resident history.
+- `AccessLog.txt` records successful grants as
+  `name|tech_id|timestamp|granted`.
+
+The resident and warning files are read when the application starts. Changes
+made through the menu are saved to the corresponding text file.
+
+## Code map
+
+- `main.py` owns the interactive menu and connects each option to its feature.
+- `loop.py` checks noise level and duration against the alert thresholds.
+- `add_dictionary.py` loads and updates resident records.
+- `person_list.py` checks whether a resident is known.
+- `check_key_access.py` verifies an exact resident name and tech ID.
+
+## Archive
+
+The `archive` folder contains unused experiments and earlier prototypes that
+are no longer part of the running application.
 
 ## Run
 
-Start the full support system from the project folder:
+Start the application from the project folder:
 
 ```bash
 python main.py
-```
-
-The menu provides noise detection, resident lookup, and key-access checks. The
-individual scripts can also still be run separately:
-
-```bash
-python loop.py
-python person_list.py
-python check_key_access.py
-```
-
-Run the project tests with:
-
-```bash
-python -m unittest -v
 ```
